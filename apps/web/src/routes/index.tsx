@@ -1,13 +1,12 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 
-// Layouts
+
 import PublicLayout from '../components/layout/PublicLayout';
 import AuthLayout from '../components/layout/AuthLayout';
 import LearnerLayout from '../components/layout/LearnerLayout';
 import AdminLayout from '../components/layout/AdminLayout';
 
-// Pages
 import HomePage from '../features/catalog/HomePage';
 import CoursesCatalogPage from '../features/catalog/CoursesCatalogPage';
 import CourseDetailPage from '../features/courses/CourseDetailPage';
@@ -23,6 +22,7 @@ import SettingsPage from '../features/profile/SettingsPage';
 import AdminOverviewPage from '../features/admin/AdminOverviewPage';
 import AdminCoursesPage from '../features/admin/AdminCoursesPage';
 import AdminCourseEditorPage from '../features/admin/AdminCourseEditorPage';
+import AdminCurriculumPage from '../features/admin/AdminCurriculumPage';
 import AdminCategoriesPage from '../features/admin/AdminCategoriesPage';
 import AdminQuizzesPage from '../features/admin/AdminQuizzesPage';
 import AboutPage from '../features/catalog/AboutPage';
@@ -33,7 +33,7 @@ import ContentPolicyPage from '../features/catalog/ContentPolicyPage';
 import NotFoundPage from './NotFoundPage';
 
 export const router = createBrowserRouter([
-  // Public Routes
+
   {
     element: <PublicLayout />,
     children: [
@@ -49,7 +49,7 @@ export const router = createBrowserRouter([
     ]
   },
 
-  // Auth Routes
+
   {
     element: <AuthLayout />,
     children: [
@@ -58,7 +58,6 @@ export const router = createBrowserRouter([
     ]
   },
 
-  // Authenticated Learner Routes
   {
     element: <LearnerLayout />,
     children: [
@@ -71,7 +70,7 @@ export const router = createBrowserRouter([
     ]
   },
 
-  // Protected Admin Routes
+
   {
     element: <AdminLayout />,
     children: [
@@ -79,12 +78,13 @@ export const router = createBrowserRouter([
       { path: '/admin/courses', element: <AdminCoursesPage /> },
       { path: '/admin/courses/new', element: <AdminCourseEditorPage /> },
       { path: '/admin/courses/:id/edit', element: <AdminCourseEditorPage /> },
+      { path: '/admin/courses/:id/curriculum', element: <AdminCurriculumPage /> },
       { path: '/admin/categories', element: <AdminCategoriesPage /> },
       { path: '/admin/quizzes', element: <AdminQuizzesPage /> }
     ]
   },
 
-  // Fallback Not Found
+
   {
     path: '*',
     element: <PublicLayout />,
