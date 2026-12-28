@@ -1,5 +1,7 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { apiRequest } from '../../services/api';
 
 export const RegisterPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -9,7 +11,7 @@ export const RegisterPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -19,24 +21,23 @@ export const RegisterPage: React.FC = () => {
     }
 
     setLoading(true);
-    fetch('/api/v1/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password })
-    })
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || 'Registration failed.');
-        return data;
-      })
-      .then(() => {
-        setLoading(false);
-        navigate('/dashboard');
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
+
+    try {
+      await apiRequest<unknown>('/api/v1/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ name, email, password }),
       });
+
+      navigate('/dashboard');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Registration failed. Please try again.'
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -44,6 +45,7 @@ export const RegisterPage: React.FC = () => {
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>
         Create Learner Account
       </h2>
+
       <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
         Start your technology learning journey with Axivon Technologies.
       </p>
